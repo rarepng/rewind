@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/rewind.jpg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="./main.css" rel="stylesheet">
+  <script type="module" src="./main.ts"></script>
+  <title>REWIND</title>
+  <script>
+    try {
+      const saved = localStorage.getItem('lang');
+      const lang = saved === 'de' || saved === 'en' ? saved
+        : navigator.language.toLowerCase().startsWith('de') ? 'de' : 'en';
+      document.documentElement.lang = lang;
+      if (lang === 'de') {
+        document.documentElement.classList.add('i18n-pending');
+        setTimeout(() => document.documentElement.classList.remove('i18n-pending'), 1500);
+      }
+    } catch { }
+  </script>
+</head>
+
+<body>
+  <nav class="fixed top-4 right-4 z-50 flex gap-2" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true" aria-label="English"
+      class="cursor-pointer opacity-40 transition hover:opacity-80 aria-pressed:opacity-100">
+      <img src="/gb.svg" alt="" class="h-5 w-auto rounded-sm shadow" />
+    </button>
+    <button type="button" data-lang="de" aria-pressed="false" aria-label="Deutsch"
+      class="cursor-pointer opacity-40 transition hover:opacity-80 aria-pressed:opacity-100">
+      <img src="/de.svg" alt="" class="h-5 w-auto rounded-sm shadow" />
+    </button>
+  </nav>
+
+  <main class="relative z-10 w-full flex items-center justify-center pointer-events-none">
+    <div class="fixed inset-0 -z-10 m-0 p-0 bg-linear-to-b from-[#3a424d] to-[#14171c]">
+      <div class="w-full h-full bg-[url('/noise.png')] bg-repeat opacity-[0.05] pointer-events-none"></div>
+    </div>
+    <div class="text-left w-[80%] space-y-4">
+      <p data-i18n="core" class="text-gray-200 text-center p-2 leading-relaxed text-lg">
+        CORE CONCEPT: ARPG with time <span class="text-rainbow">rewind</span><br>
+      </p>
+      <div class="flex">
+        <div>
+          <div class="flex">
+            <p data-i18n="inspirations" class="text-gray-200 text-center p-2 leading-relaxed text-lg">
+              INSPIRATIONS:<br>
+            </p>
+            <p></p>
+          </div>
+
+          <div class="w-fit h-fit m-0 p-0 border-0 overflow-hidden">
+            <div class="flex items-center gap-4 m-4">
+              <div>
+                <img src="/d3.png" alt="" draggable="false" decoding="sync"
+                  class="block max-w-none shrink-0 m-0 p-0 border-0 select-none pointer-events-none" />
+                <p class="text-gray-300 leading-relaxed text-sm">Diablo 3</p>
+              </div>
+              <div>
+                <img src="/gd.jpg" alt="" draggable="false" decoding="sync"
+                  class="block max-w-none shrink-0 m-0 p-0 border-0 select-none pointer-events-none" />
+                <p class="text-gray-300 leading-relaxed text-sm">Grim Dawn</p>
+              </div>
+              <div>
+                <img src="/poe.jpg" alt="" draggable="false" decoding="sync"
+                  class="zoom-[0.5] block max-w-none shrink-0 m-0 p-0 border-0 select-none pointer-events-none" />
+                <p class="text-gray-300 leading-relaxed text-sm">Path of Exile</p>
+              </div>
+            </div>
+
+            <div class="flex">
+              <p data-i18n="KI" class="text-gray-200 underline text-center p-2 leading-relaxed text-base">
+                AI note:<br>
+              </p>
+              <p></p>
+            </div>
+            <p data-i18n="KIHin" class="text-gray-300 p-2 leading-relaxed text-sm">no AI was used 🚫🤖🚫</p>
+
+            <div class="flex">
+              <p data-i18n="already" class="text-gray-200 underline text-center p-2 leading-relaxed text-base">
+                already done:<br>
+              </p>
+              <p></p>
+            </div>
+            <p data-i18n="alreadyDone" class="text-gray-300 p-2 leading-relaxed text-sm">my rendering engine as
+              foundation</p>
+
+            <hr class="h-2 text-white mt-6 mb-12">
+            <div class="flex">
+              <div class="mb-20">
+                
+                <p class="text-center text-lg text-gray-200">MECHANICS</p>
+                <p data-i18n="intro" class="text-gray-300 leading-relaxed text-sm mb-2">
+                  <span class="text-rainbow">rewinding</span> is a cool concept<br>
+                  it looks cool.<br>
+                  <span class="text-base">can also help you fix mistakes:</span> <br>
+                </p>
+                <div class="w-fit h-fit m-0 p-0 border-0 overflow-hidden bg-black">
+                  <video src="/xxmtasa.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"
+                    class="block max-w-none m-0 p-0 border-0 pointer-events-none"></video>
+                </div>
+                <p data-i18n="sourceMta" class="text-gray-500 leading-relaxed text-xs">
+                  (source: Multi Theft Auto: San Andreas)<br>
+                </p>
+                <div class="mb-8"></div>
+                <p data-i18n="lootQuestion" class="text-gray-300 leading-relaxed text-base mb-2">
+                  what if it can be used also for other things, such as rerolling <span
+                    class="text-gold">loot</span>:<br>
+                </p>
+                <div class="w-fit h-fit m-0 p-0 border-0 overflow-hidden bg-black">
+                  <video src="/xxxxloot.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"
+                    class="block max-w-none m-0 p-0 border-0 pointer-events-none"></video>
+                </div>
+                <p data-i18n="sourcePoe" class="text-gray-500 leading-relaxed text-xs">
+                  (source: Path of Exile)<br>
+                </p>
+                <div class="mb-8"></div>
+                <p data-i18n="systems" class="text-gray-300 leading-relaxed text-sm">
+                  that's the core concept here.<br>
+                  <span class="text-base">
+                    along with all the normal ARPG mechanics:<br>
+                  </span>
+                  &emsp;top down camera & controls<br>
+                  &emsp;fast paced real time combat<br>
+                  &emsp;health/mana/movespeed<br>
+                  &emsp;armor/evasion/energy-shield<br>
+                  &emsp;int/dex/str<br>
+                  &emsp;levels<br>
+                  &emsp;attacks/spells<br>
+                  &emsp;skill tree<br>
+                  &emsp;gear<br>
+                  <span class="block h-4"></span>
+                  <span class="text-base">
+                    <span class="text-rainbow">rewinding</span> can be used for all game mechanics:<br>
+                  </span>
+                  &emsp;death<br>
+                  &emsp;<span class="text-gold">loot</span><br>
+                    </p>
+                </p>
+                  <div class="mb-6"></div>
+
+                <p data-i18n="risk" class="text-gray-300 leading-relaxed text-sm">
+                  however that is not so free. the game runs on a risk/reward system where when an enemy <span
+                    class="text-rainbow">rewinds</span> back from
+                  death (absorbing back all their dropped <span class="text-gold">loot</span> including sand and xp)
+                  they gain a stack of paradox.<br>
+                  paradox: is a buff that gives (per stack) characters a shield based on their max hp as well as %
+                  increased action speed which increases exponentially with each stack<br>
+                  the player does NOT gain paradox stacks on <span class="text-rainbow">rewinding</span> past their
+                  death.<br>
+                  it also costs sand Which is mainly gained like xp from killing enemies, tougher enemies dropping
+                  more.<br>
+                  enemies never drop enough sand to rewind their own death so the player is always hunting for more so
+                  to say.<br>
+                  spending sand for <span class="text-rainbow">rewinding</span> (except after player sides with dog)
+                  let's the player go into debt which costs exponentially more and more sand to do so the less they have
+                  (up to a level based hard limit)<br>
+                </p>
+
+                <p data-i18n="rings" class="text-gray-300 leading-relaxed text-sm">
+                  abilities whether spells or attacks are granted by rings which the player can hold 10 of <br>
+                  rings can be purchased from merchants using the <span class="text-rainbow">rewind</span> sand as
+                  currency but the first ability is earned from completing the first contract.<br>
+                  contracts unlock the availability for these rings to be available at the merchant.<br>
+                  contracts completion grants a wish <br>
+                  a wish has an ability, a permanent boost and a permanent downside<br>
+                  e.g: fireball ring, mana regen % applies to increased fire damage, constantly take 2%(max hp) dmg/sec
+                  (outside of safezone/town).<br>
+                  wishes can be rerolled using time <span class="text-rainbow">rewind</span> as well<br>
+                  uber (hyper strong) versions of end game bosses are available for increased risk and reward as well in
+                  the end game map<br>
+
+                </p>
+              </div>
+
+
+              <div>
+                <p data-i18n="premise" class="text-center text-lg text-gray-200">PREMISE</p>
+
+                <p data-i18n="story" class="text-gray-300 leading-relaxed text-sm">
+                  as per usual for this genre of games, the story has to be quite dark and edgy<br>
+                  (it might be a bit too edgy let me know and will be <span class="line-through">redacted</span>)<br>
+                  it starts out with your friendly neighborhood natas offering help to each of our main cast of
+                  characters* at their time of need<br>
+                  *:(rough draft)<br>
+                  &emsp;strength: solitary prison<br>
+                  &emsp;strength/dextirity: cartel hitman bleeding out<br>
+                  &emsp;dextirity: drug addict<br>
+                  &emsp;intelligence/dextirity: failed band bassist<br>
+                  &emsp;intelligence: occultist attempting a ritual. [GONE WRONG] [GONE VIRAL]<br>
+                  &emsp;intelligence/strength: discharged soldier<br>
+                  &emsp;intelligence/dextirity/strength &lt;secret&gt;: rich sadist<br>
+                  &emsp;none &lt;super secret&gt;:normal person<br>
+                  <span class="block h-4"></span>
+                  natas offers 7 contracts in total. 6 in the campaign and 1 before starting end game.<br>
+                  first contract is 100 kills.<br>
+                  completing a contract rewards the player with a wish. wishes always have an upside and downside.<br>
+                  contracts start easy and escalate quickly<br>
+                  wishes also start out tiny and become starker further on<br>
+                  combat is gritty and grounded at the start but progressively gets more esoteric.<br>
+                  progressing into more eccentric/cosmic entities and zones as the player progresses through the
+                  story<br>
+                  final contract asks u to attack dog<br>
+                  dog offers the player a chance to absolve themselves, losing all wishes, gaining a substantial amount
+                  of <span class="text-rainbow">rewind</span> sand/tokens<br>
+                  either way the player proceeds to the end game with the "map of the stars" where they have to do more
+                  objectives in each map for whichever they sided with<br>
+                  players can also <span class="text-rainbow">rewind</span> back to level 1 (through secret option)
+                  (forfeiting ALL the <span class="text-rainbow">rewind</span> sand) (instead of proceeding to the end
+                  game) and kill natas while level 1. unlocking the "none" character<br>
+                  this also unlocks new game+<br>
+                  end game with natas let's players keep their wishes as well as gaining more<br>
+                  otherwise the player loses their wishes upside and downside<br>
+                  <span class="text-rainbow">rewinding</span> to level 1 is not available if the player had not
+                  completed specific end game content after dog confrontation<br>
+                  which also unlocks the "hardcore" or "ruthless" version of new game+<br>
+                  </p>
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+
+  </main>
+</body>
+
+</html>
